@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'create_activity_screen.dart';
 
 void main() {
   runApp(const DumiApp());
@@ -38,7 +39,12 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 40),
             ElevatedButton(
               onPressed: () {
-                // позже сделаем переход
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CreateActivityScreen(),
+                  ),
+                );
               },
               child: const Text('Создать активность'),
             ),
