@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "756880211278",
+    "project_id": "dumi-44821",
+    "storage_bucket": "dumi-44821.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:756880211278:android:68c78fa0bafe935377721f",
+        "android_client_info": {
+          "package_name": "com.dumi.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAITyaIGDr_wHYj2tZvjRV3oOZWPS5vgI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:756880211278:android:3312795ed00054b177721f",
+        "android_client_info": {
+          "package_name": "com.example.dumi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAITyaIGDr_wHYj2tZvjRV3oOZWPS5vgI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

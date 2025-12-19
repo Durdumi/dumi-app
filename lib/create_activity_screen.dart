@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class CreateActivityScreen extends StatefulWidget {
   const CreateActivityScreen({super.key});
@@ -54,12 +55,19 @@ class _CreateActivityScreenState extends State<CreateActivityScreen> {
             ),
             const SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () {
-                print('Activity: $_selectedActivity');
-                print('Description: ${_descriptionController.text}');
+              onPressed: () async{
+                final collection = FirebaseFirestore.instance.collection('activities');
+                await collection.add({
+                  'type': _selectedActivity,
+                  'description': _descriptionController.text,
+                  'createdAt': FieldValue.serverTimestamp(),
+                  'participants': [],
+                  'isActive': true,
+                });
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Активность создана (тест)')),
+                  const SnackBar(content: Text('Активность создана')),
                 );
+                _descriptionController.clear();
               },
               child: const Text('Создать'),
             ),
