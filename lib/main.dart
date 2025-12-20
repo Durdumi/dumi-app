@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'create_activity_screen.dart';
+import 'screens/create_activity_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,8 +26,9 @@ class DumiApp extends StatelessWidget {
   }
 }
 
-class HomeScreen extends StatelessWidget {
+/*class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
 
   @override
   Widget build(BuildContext context) {
@@ -59,4 +61,4 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-}
+}*/
