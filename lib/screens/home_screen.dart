@@ -40,7 +40,7 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            /// 🤝 ПРИСОЕДИНИТЬСЯ
+            /// ПРИСОЕДИНИТЬСЯ
             SizedBox(
               width: 260,
               height: 50,

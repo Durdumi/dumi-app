@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class CreateActivityScreen extends StatefulWidget {
   const CreateActivityScreen({super.key});
@@ -56,7 +57,35 @@ class _CreateActivityScreenState extends State<CreateActivityScreen> {
             const SizedBox(height: 32),
             ElevatedButton(
               onPressed: () async{
-                final collection = FirebaseFirestore.instance.collection('activities');
+                final user = FirebaseAuth.instance.currentUser;
+
+                if(user == null){
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Ошибка авторизации')),
+                  );
+                  return;
+                }
+
+                final userId = user.uid;
+
+                await FirebaseFirestore.instance.collection('activities').add({
+                  'type': _selectedActivity,
+                  'description': _descriptionController.text,
+                  'createdAt': FieldValue.serverTimestamp(),
+                  'creatorId': userId,
+                  'participants': [userId],
+                  'isActive': true,
+                });
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Активность создана')),
+                );
+                
+                _descriptionController.clear();
+              },
+              child: const Text('Создать'),
+            ),
+
+                /*final collection = FirebaseFirestore.instance.collection('activities');
                 await collection.add({
                   'type': _selectedActivity,
                   'description': _descriptionController.text,
@@ -70,7 +99,7 @@ class _CreateActivityScreenState extends State<CreateActivityScreen> {
                 _descriptionController.clear();
               },
               child: const Text('Создать'),
-            ),
+            ),*/
           ],
         ),
       ),
